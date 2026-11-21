@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_print_nbr_bonus.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hait-h-m <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/21 17:38:35 by hait-h-m          #+#    #+#             */
+/*   Updated: 2026/11/21 17:38:35 by hait-h-m         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "ft_printf_bonus.h"
 
@@ -38,25 +49,17 @@ static int	ft_get_sign(long long *nb, t_flags flags, char *sign)
 	return (*sign != 0);
 }
 
-int	ft_print_nbr_bonus(int n, t_flags flags)
+static int	ft_put_nbr_bonus(long long nb, t_flags flags, int len, char sign)
 {
-	long long	nb;
-	char		sign;
-	int			len;
-	int			zeros;
-	int			count;
+	int	zeros;
+	int	count;
 
-	nb = n;
-	count = 0;
-	ft_get_sign(&nb, flags, &sign);
-	len = ft_nbr_len(nb);
-	if (nb == 0 && flags.dot && flags.precision == 0)
-		len = 0;
 	zeros = 0;
 	if (flags.precision > len)
 		zeros = flags.precision - len;
 	else if (flags.zero && flags.width > len + (sign != 0))
 		zeros = flags.width - len - (sign != 0);
+	count = 0;
 	if (!flags.minus && flags.width > len + zeros + (sign != 0))
 		count += ft_print_padding(flags.width - len - zeros - (sign != 0), ' ');
 	if (sign)
@@ -67,4 +70,18 @@ int	ft_print_nbr_bonus(int n, t_flags flags)
 	if (flags.minus && flags.width > len + zeros + (sign != 0))
 		count += ft_print_padding(flags.width - len - zeros - (sign != 0), ' ');
 	return (count + len);
+}
+
+int	ft_print_nbr_bonus(int n, t_flags flags)
+{
+	long long	nb;
+	char		sign;
+	int			len;
+
+	nb = n;
+	ft_get_sign(&nb, flags, &sign);
+	len = ft_nbr_len(nb);
+	if (nb == 0 && flags.dot && flags.precision == 0)
+		len = 0;
+	return (ft_put_nbr_bonus(nb, flags, len, sign));
 }
