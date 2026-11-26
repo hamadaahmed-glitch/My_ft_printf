@@ -6,7 +6,7 @@
 #    By: hait-h-m <marvin@42.fr>                    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/21 17:38:21 by hait-h-m          #+#    #+#              #
-#    Updated: 2026/11/21 17:38:21 by hait-h-m         ###   ########.fr        #
+#    Updated: 2026/11/26 16:49:59 by hait-h-m         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -46,8 +46,9 @@ $(NAME): $(OBJS)
 bonus: .bonus
 
 .bonus: $(OBJS_BONUS)
+	$(RM) $(NAME)
 	$(AR) $(NAME) $(OBJS_BONUS)
-	@touch .bonus
+	#@touch .bonus
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
