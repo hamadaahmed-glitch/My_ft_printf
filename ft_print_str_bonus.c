@@ -29,12 +29,7 @@ int	ft_print_str_bonus(char *str, t_flags flags)
 
 	count = 0;
 	if (!str)
-	{
-		if (flags.dot && flags.precision < 6)
-			str = "";
-		else
 			str = "(null)";
-	}
 	len = ft_strlen(str);
 	if (flags.dot && flags.precision < len)
 		len = flags.precision;
