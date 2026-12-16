@@ -2,133 +2,73 @@
 
 # ft_printf
 
-## About the Project
+## Description
 
-For this project, I had to recreate the behavior of the C function `printf()`.
+The goal of this project is to recreate the C function `printf()`, using variadic functions from `<stdarg.h>` and handling different format specifiers.
 
-The main goal was to understand how variadic functions work and how to use `va_list`, `va_start`, `va_arg`, and `va_end` from the `<stdarg.h>` library.
+The project contains a mandatory part and a bonus part.
 
-I also had to learn how to read a format string, recognize conversion specifiers, and print different types of data with the correct formatting.
-
-I divided the project into two parts: Mandatory and Bonus.
-
-## Supported Conversions
-
-### Mandatory Part
-
-My `ft_printf()` handles the following conversions:
+### Mandatory Conversions
 
 | Conversion | Description |
 |---|---|
 | `%c` | Prints a character. |
 | `%s` | Prints a string. |
-| `%p` | Prints a pointer address in hexadecimal. |
+| `%p` | Prints a pointer in hexadecimal. |
 | `%d` | Prints a signed decimal number. |
 | `%i` | Prints an integer in base 10. |
 | `%u` | Prints an unsigned decimal number. |
-| `%x` | Prints a hexadecimal number in lowercase. |
-| `%X` | Prints a hexadecimal number in uppercase. |
-| `%%` | Prints the `%` character. |
+| `%x` | Prints a lowercase hexadecimal number. |
+| `%X` | Prints an uppercase hexadecimal number. |
+| `%%` | Prints a percent sign. |
 
-### Bonus Part
+### Bonus Flags
 
-For the bonus part, I added support for the following flags:
-
-| Flag | What it does |
+| Flag | Description |
 |---|---|
-| `-` | Aligns the output to the left. |
-| `0` | Fills the empty space with zeros. |
+| `-` | Left-aligns the output. |
+| `0` | Pads the output with zeros. |
 | `.` | Sets the precision. |
-| `#` | Adds `0x` or `0X` before non-zero hexadecimal numbers. |
-| `+` | Adds a plus sign to positive decimal numbers. |
-| Space | Adds a space before positive decimal numbers when there is no sign. |
+| `#` | Adds `0x` or `0X` to non-zero hexadecimal numbers. |
+| `+` | Adds a sign to positive decimal numbers. |
+| Space | Adds a space before positive decimal numbers. |
 
-I also implemented field width and precision.
+The bonus also supports field width and precision for numbers and strings.
 
-- **Width:** Sets the minimum number of characters to print.
-- **Precision for numbers:** Sets the minimum number of digits.
-- **Precision for strings:** Sets the maximum number of characters to print.
+## Instructions
 
-I also handled some flag combinations. For example, `-` takes priority over `0`, `+` takes priority over the space flag, and numeric precision disables zero-padding.
+The project is compiled using a Makefile with `-Wall -Wextra -Werror`.
 
-The function returns the total number of characters printed, or a negative value if an output error occurs.
-
----
-
-## Project Structure
-
-I separated the mandatory and bonus files into two directories to keep the project organized.
-
-text
-My_ft_printf/
-│
-├── Makefile
-├── README.md
-│
-├── printf/
-│   ├── ft_printf.c
-│   ├── ft_printf.h
-│   ├── ft_print_char.c
-│   ├── ft_print_str.c
-│   ├── ft_print_ptr.c
-│   ├── ft_print_nbr.c
-│   ├── ft_print_unsigned.c
-│   └── ft_print_hex.c
-│
-└── printf_bonus/
-    ├── ft_printf_bonus.c
-    ├── ft_printf_bonus.h
-    ├── ft_parser_bonus.c
-    ├── ft_utils_bonus.c
-    ├── ft_print_char_bonus.c
-    ├── ft_print_str_bonus.c
-    ├── ft_print_ptr_bonus.c
-    ├── ft_print_nbr_bonus.c
-    ├── ft_print_unsigned_bonus.c
-    └── ft_print_hex_bonus.c
-
-
----
-
-## Compilation
-
-I used a Makefile to compile the project with these flags:
-
-
--Wall -Wextra -Werror
-
-
-Here are the available commands:
-
-**Compile the mandatory part:**
+### Compilation
 
 
 make
 
-
-**Compile the bonus part:**
+Compiles the mandatory part.
 
 
 make bonus
 
+Compiles the bonus part.
 
-**Remove object files:**
+### Cleaning
+
 
 make clean
-
-**Remove object files and the library:**
-
 make fclean
-
-**Clean and compile again:**
-
 make re
 
-Both `make` and `make bonus` generate a static library named `libftprintf.a`. The library contains the object files for the selected part.
 
-## How to Use It
+- `clean`: Removes object files.
+- `fclean`: Removes object files and `libftprintf.a`.
+- `re`: Rebuilds the mandatory library.
 
-To test my bonus implementation, I can create a `main.c` file:
+Both mandatory and bonus builds generate `libftprintf.a`.
+
+### Usage
+
+To test the bonus version, create a `main.c` file:
+
 
 #include "ft_printf_bonus.h"
 
@@ -142,65 +82,92 @@ int main(void)
     return (0);
 }
 
-First, I compile the bonus part:
+
+Compile and run:
+
 
 make bonus
-
-Then I compile my test program:
-
 cc -Wall -Wextra -Werror -Iprintf_bonus main.c libftprintf.a -o test_printf
-
-Finally, I run it:
-
 ./test_printf
 
-For the mandatory part, I use `ft_printf.h` from the `printf` directory and compile the mandatory library with `make`.
 
-## How I Implemented It
+For the mandatory version, use `ft_printf.h` and compile with `make`.
+
+## Algorithm and Data Structures
 
 ### Variadic Functions
 
 I used `va_list` to access the arguments passed to `ft_printf()`.
 
-With `va_start`, I initialize the argument list. Then I use `va_arg` to get each argument depending on the conversion specifier. Finally, I use `va_end` to finish working with the list.
+- `va_start` initializes the argument list.
+- `va_arg` retrieves the next argument.
+- `va_end` finishes the argument-list processing.
 
-### Parsing the Format String
+This allows the function to handle different numbers and types of arguments.
 
-I read the format string character by character.
+### Format String Parsing
 
-When I find a `%`, I check what comes after it to identify the conversion. In the bonus part, I also check the flags, width, and precision before deciding which function to call.
+I read the format string character by character. When I encounter `%`, I start parsing the conversion.
 
-### Handling the Flags
+For the bonus part, I check the flags, field width, precision, and conversion specifier before calling the corresponding printing function.
 
-For the bonus, I used a structure to keep the formatting information together, such as the width, precision, and flags.
+The parsing process goes through the format string once, making its complexity O(n), where n is the length of the format string, excluding the time needed to print the output.
 
-This makes it easier to pass the information to the different printing functions instead of handling everything in one big function.
+### Data Structure
 
-### Printing Numbers
+For the bonus part, I use a structure called `t_flags` to store the formatting information:
 
-I used different bases depending on the conversion:
 
-- Base 10 for decimal numbers.
-- Base 16 for hexadecimal numbers.
-- The appropriate uppercase or lowercase characters for `%X` and `%x`.
+typedef struct s_flags
+{
+    int     minus;
+    int     zero;
+    int     dot;
+    int     hash;
+    int     space;
+    int     plus;
+    int     width;
+    int     precision;
+    char    spec;
+}   t_flags;
 
-I also had to take care of negative numbers, signs, prefixes, and padding.
 
-### Keeping the Code Organized
+I chose a structure because it keeps all the information about a conversion together. It also makes it easier to pass formatting options between the parser and printing functions.
 
-I separated the printing functions into different files. This made the project easier to understand, test, and fix when something didn't work as expected.
+### Flag Handling
+
+After parsing, I handle the combinations between flags:
+
+- `-` takes priority over `0`.
+- `+` takes priority over the space flag.
+- Numeric precision disables zero-padding.
+
+This ensures that the output follows the expected formatting rules.
+
+### Number Conversion and Printing
+
+I use base 10 for decimal conversions and base 16 for hexadecimal conversions.
+
+The printing functions calculate the required padding and handle signs, prefixes, and precision before writing the output.
+
+For number conversion, I use recursive helpers to print digits in the correct order without needing an additional reverse buffer.
+
+I separated the printing functions into different files so each function handles a specific conversion.
 
 ## Resources
 
-These are some of the resources I used while working on the project:
-
-- `man 3 printf` — To understand how the original `printf()` works.
-- `man 3 stdarg` — To understand variadic functions.
-- `man 2 write` — To understand how to write characters to standard output.
+- `man 3 printf` — printf documentation.
+- `man 3 stdarg` — Variadic functions.
+- `man 2 write` — The write system call.
 - *The C Programming Language* by Brian W. Kernighan and Dennis M. Ritchie.
 
-## AI Usage
+### AI Usage
 
-I used AI as a support tool during the project, mainly to understand some concepts, check edge cases, and review parts of my Makefile.
+I used AI as a support tool during the project for the following tasks:
 
-I still had to work on the implementation, compile the project, and test the functions myself.
+- Understanding variadic functions and how to use `va_list`.
+- Checking formatting rules and flag precedence in the parsing part.
+- Reviewing edge cases for numeric precision, pointer conversions, and string formatting.
+- Reviewing the Makefile, especially the mandatory and bonus compilation paths.
+
+I used these explanations and suggestions to help me understand and review the project. The final implementation and testing were part of my own work.
