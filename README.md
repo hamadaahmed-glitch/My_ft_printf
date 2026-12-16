@@ -1,135 +1,206 @@
 *This project has been created as part of the 42 curriculum by hait-h-m.*
 
-# ft_printf (Mandatory + Bonus)
+# ft_printf
 
-## Description
-The **ft_printf** project is an essential milestone in the 42 curriculum. Its primary objective is to recode the standard C library function `printf()`. Through this project, we explore variadic functions in C using macros provided by `<stdarg.h>`, as well as formatted string parsing, flag precedence, and field width/precision mechanics.
+## About the Project
 
-### Conversions Handled
-- `%c`: Prints a single character.
-- `%s`: Prints a string of characters (outputs `(null)` if pointer is `NULL`).
-- `%p`: Prints a `void *` pointer memory address in hexadecimal format (outputs `(nil)` if `NULL` on Linux).
-- `%d`: Prints a signed decimal integer (base 10).
-- `%i`: Prints a signed integer in base 10.
-- `%u`: Prints an unsigned decimal integer (base 10).
-- `%x`: Prints an unsigned number in lowercase hexadecimal (base 16).
-- `%X`: Prints an unsigned number in uppercase hexadecimal (base 16).
-- `%%`: Prints a literal percent sign.
+For this project, I had to recreate the behavior of the C function `printf()`.
 
-### Bonus Features Handled
-- **`-` (Left-align)**: Left-justifies the output within the given field width (pads with spaces to the right).
-- **`0` (Zero-padding)**: Pads the field with leading zeros instead of spaces.
-- **`.` (Precision)**:
-  - For integers (`%d`, `%i`, `%u`, `%x`, `%X`): Sets minimum digit count; pads with leading zeros. (If precision is `0` and value is `0`, no digits are output).
-  - For strings (`%s`): Sets maximum number of characters to display.
-- **Minimum Field Width**: Ensures the conversion output occupies at least the specified number of columns.
-- **`#` (Alternate form)**:
-  - `%x`: Prefixes non-zero results with `0x`.
-  - `%X`: Prefixes non-zero results with `0X`.
-- **`+` (Force Sign)**: Prefixes positive signed conversions (`%d`, `%i`) with a `+`.
-- **` ` (Space Flag)**: Prefixes positive signed conversions (`%d`, `%i`) with a space if no sign is written.
+The main goal was to understand how variadic functions work and how to use `va_list`, `va_start`, `va_arg`, and `va_end` from the `<stdarg.h>` library.
 
-The function returns the total number of characters successfully written to standard output.
+I also had to learn how to read a format string, recognize conversion specifiers, and print different types of data with the correct formatting.
+
+I divided the project into two parts: Mandatory and Bonus.
+
+## Supported Conversions
+
+### Mandatory Part
+
+My `ft_printf()` handles the following conversions:
+
+| Conversion | Description |
+|---|---|
+| `%c` | Prints a character. |
+| `%s` | Prints a string. |
+| `%p` | Prints a pointer address in hexadecimal. |
+| `%d` | Prints a signed decimal number. |
+| `%i` | Prints an integer in base 10. |
+| `%u` | Prints an unsigned decimal number. |
+| `%x` | Prints a hexadecimal number in lowercase. |
+| `%X` | Prints a hexadecimal number in uppercase. |
+| `%%` | Prints the `%` character. |
+
+### Bonus Part
+
+For the bonus part, I added support for the following flags:
+
+| Flag | What it does |
+|---|---|
+| `-` | Aligns the output to the left. |
+| `0` | Fills the empty space with zeros. |
+| `.` | Sets the precision. |
+| `#` | Adds `0x` or `0X` before non-zero hexadecimal numbers. |
+| `+` | Adds a plus sign to positive decimal numbers. |
+| Space | Adds a space before positive decimal numbers when there is no sign. |
+
+I also implemented field width and precision.
+
+- **Width:** Sets the minimum number of characters to print.
+- **Precision for numbers:** Sets the minimum number of digits.
+- **Precision for strings:** Sets the maximum number of characters to print.
+
+I also handled some flag combinations. For example, `-` takes priority over `0`, `+` takes priority over the space flag, and numeric precision disables zero-padding.
+
+The function returns the total number of characters printed, or a negative value if an output error occurs.
 
 ---
 
-## Instructions
+## Project Structure
 
-### Compilation
-The project uses a standard `Makefile` compiling with `cc` and the flags `-Wall -Wextra -Werror`.
+I separated the mandatory and bonus files into two directories to keep the project organized.
 
-- To build the **mandatory** library:
-  ```bash
-  make
-  ```
-- To build the **bonus** library:
-  ```bash
-  make bonus
-  ```
+text
+My_ft_printf/
+│
+├── Makefile
+├── README.md
+│
+├── printf/
+│   ├── ft_printf.c
+│   ├── ft_printf.h
+│   ├── ft_print_char.c
+│   ├── ft_print_str.c
+│   ├── ft_print_ptr.c
+│   ├── ft_print_nbr.c
+│   ├── ft_print_unsigned.c
+│   └── ft_print_hex.c
+│
+└── printf_bonus/
+    ├── ft_printf_bonus.c
+    ├── ft_printf_bonus.h
+    ├── ft_parser_bonus.c
+    ├── ft_utils_bonus.c
+    ├── ft_print_char_bonus.c
+    ├── ft_print_str_bonus.c
+    ├── ft_print_ptr_bonus.c
+    ├── ft_print_nbr_bonus.c
+    ├── ft_print_unsigned_bonus.c
+    └── ft_print_hex_bonus.c
 
-### Makefile Rules
-- `make` / `make all`: Compiles mandatory files into `libftprintf.a`.
-- `make bonus`: Compiles bonus files (`*_bonus.c`) and archives them into `libftprintf.a` without unnecessary relinking.
-- `make clean`: Removes intermediate object files (`*.o`).
-- `make fclean`: Removes object files and the static library `libftprintf.a`.
-- `make re`: Rebuilds the library from scratch (`fclean` followed by `all`).
 
-### Usage Example
-Create a `main.c` file to test flags and bonus features:
+---
 
-```c
+## Compilation
+
+I used a Makefile to compile the project with these flags:
+
+
+-Wall -Wextra -Werror
+
+
+Here are the available commands:
+
+**Compile the mandatory part:**
+
+
+make
+
+
+**Compile the bonus part:**
+
+
+make bonus
+
+
+**Remove object files:**
+
+make clean
+
+**Remove object files and the library:**
+
+make fclean
+
+**Clean and compile again:**
+
+make re
+
+Both `make` and `make bonus` generate a static library named `libftprintf.a`. The library contains the object files for the selected part.
+
+## How to Use It
+
+To test my bonus implementation, I can create a `main.c` file:
+
 #include "ft_printf_bonus.h"
 
-int	main(void)
+int main(void)
 {
-	int	count;
+    int count;
 
-	count = ft_printf("|%-10.5d| |%#8x| |%+d| |% 10s|\n", 42, 255, 42, "42");
-	ft_printf("Characters printed: %d\n", count);
-	return (0);
+    count = ft_printf("|%-10.5d| |%#8x| |%+d| |% 10d|\n",
+            42, 255, 42, 42);
+    ft_printf("Characters printed: %d\n", count);
+    return (0);
 }
-```
 
-Compile and run:
-```bash
-cc -Wall -Wextra -Werror main.c libftprintf.a -o test_printf
+First, I compile the bonus part:
+
+make bonus
+
+Then I compile my test program:
+
+cc -Wall -Wextra -Werror -Iprintf_bonus main.c libftprintf.a -o test_printf
+
+Finally, I run it:
+
 ./test_printf
-```
 
----
+For the mandatory part, I use `ft_printf.h` from the `printf` directory and compile the mandatory library with `make`.
 
-## Algorithm and Data Structure Justification
+## How I Implemented It
 
-### Data Structures
-1. **`va_list` (Call Stack Stream)**:
-   Variadic arguments are extracted sequentially from the ABI argument registers and stack using `va_start`, `va_arg`, and `va_end`.
-2. **Flag Container (`t_flags`)**:
-   A dedicated structure aggregates parsed attributes for each conversion specifier:
-   ```c
-   typedef struct s_flags
-   {
-       int   minus;       // '-' flag
-       int   zero;        // '0' flag
-       int   dot;         // '.' presence
-       int   hash;        // '#' flag
-       int   space;       // ' ' flag
-       int   plus;        // '+' flag
-       int   width;       // Minimum field width
-       int   precision;   // Value precision
-       char  spec;        // Conversion specifier character
-   }   t_flags;
-   ```
-   Passing this structure by value guarantees clean separation between tokenizer and formatters while strictly respecting 42's limit on function parameters (max 4 per function).
+### Variadic Functions
 
-### Chosen Algorithm: Parsing State Resolution & Modular Dispatch
+I used `va_list` to access the arguments passed to `ft_printf()`.
 
-1. **Deterministic Flag Parsing ($O(K)$ per token)**:
-   The format string is read linearly. Upon encountering `%`, a parser sub-loop extracts zero or more flags, the minimum width digits, and precision digits until a conversion specifier is reached.
-2. **Precedence Resolution**:
-   POSIX standard conflict rules are resolved immediately after parsing:
-   - `-` overrides `0` (left alignment disables zero padding).
-   - `+` overrides `' '` (explicit sign takes priority over leading blank).
-   - Precision on numeric conversions (`%d`, `%i`, `%u`, `%x`, `%X`) disables `0` padding.
-3. **Width and Padding Arithmetic**:
-   Instead of dynamically allocating strings or using intermediate buffers, the print routines compute exact content length first (digits, signs, prefixes). Padding lengths (spaces vs. zeros) are determined beforehand, allowing direct unbuffered output to stdout in order:
-   `[Leading Spaces] -> [Sign / Prefix] -> [Precision Zeros] -> [Value Digits] -> [Trailing Spaces]`
-4. **Recursion for Base Conversion**:
-   Numeric values are recursively converted base-by-base (`base 10` or `base 16`). This avoids reverse-buffer arrays and dynamic heap allocation (`malloc`/`free`), eliminating any risk of memory leaks. Maximum recursion depth is physically bounded by variable bit-width (at most 10 frames for 32-bit `int`, 16 frames for 64-bit pointers).
+With `va_start`, I initialize the argument list. Then I use `va_arg` to get each argument depending on the conversion specifier. Finally, I use `va_end` to finish working with the list.
 
----
+### Parsing the Format String
+
+I read the format string character by character.
+
+When I find a `%`, I check what comes after it to identify the conversion. In the bonus part, I also check the flags, width, and precision before deciding which function to call.
+
+### Handling the Flags
+
+For the bonus, I used a structure to keep the formatting information together, such as the width, precision, and flags.
+
+This makes it easier to pass the information to the different printing functions instead of handling everything in one big function.
+
+### Printing Numbers
+
+I used different bases depending on the conversion:
+
+- Base 10 for decimal numbers.
+- Base 16 for hexadecimal numbers.
+- The appropriate uppercase or lowercase characters for `%X` and `%x`.
+
+I also had to take care of negative numbers, signs, prefixes, and padding.
+
+### Keeping the Code Organized
+
+I separated the printing functions into different files. This made the project easier to understand, test, and fix when something didn't work as expected.
 
 ## Resources
 
-### Classic References
-- **Man Pages**:
-  - `man 3 printf` — Complete POSIX specification for conversion flags, width, and precision.
-  - `man 3 stdarg` — Variable argument lists macros.
-  - `man 2 write` — Direct kernel system call for stdout output.
-- **Literature**:
-  - *The C Programming Language* (Kernighan & Ritchie) — Chapter on Variadic Functions and Formatted Output.
+These are some of the resources I used while working on the project:
 
-### AI Usage
-AI tools were consulted during the project strictly for:
-- Verifying POSIX specification precedence rules (e.g., interaction between `.`, `0`, and `-` on numeric conversions).
-- Testing edge cases: zero value with zero precision (`%.0d` with `0`), pointer conversions (`%p`) printing `(nil)` on Linux glibc, and string precision truncations.
-- Designing a Makefile structure using a hidden sentinel file (`.bonus`) to ensure `make bonus` satisfies the 42 requirement of preventing unnecessary relinks.
+- `man 3 printf` — To understand how the original `printf()` works.
+- `man 3 stdarg` — To understand variadic functions.
+- `man 2 write` — To understand how to write characters to standard output.
+- *The C Programming Language* by Brian W. Kernighan and Dennis M. Ritchie.
+
+## AI Usage
+
+I used AI as a support tool during the project, mainly to understand some concepts, check edge cases, and review parts of my Makefile.
+
+I still had to work on the implementation, compile the project, and test the functions myself.
