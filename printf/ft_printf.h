@@ -1,31 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_print_nbr.c                                     :+:      :+:    :+:   */
+/*   ft_printf.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hait-h-m <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/21 17:38:33 by hait-h-m          #+#    #+#             */
-/*   Updated: 2026/11/21 17:38:33 by hait-h-m         ###   ########.fr       */
+/*   Created: 2026/11/21 17:38:51 by hait-h-m          #+#    #+#             */
+/*   Updated: 2026/12/16 18:21:44 by hait-h-m         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#ifndef FT_PRINTF_H
+# define FT_PRINTF_H
 
-int	ft_print_nbr(int n)
-{
-	int	count;
+# include <stdarg.h>
+# include <unistd.h>
+# include <stdint.h>
 
-	count = 0;
-	if (n == -2147483648)
-		return (write(1, "-2147483648", 11));
-	if (n < 0)
-	{
-		count += ft_print_char('-');
-		n = -n;
-	}
-	if (n >= 10)
-		count += ft_print_nbr(n / 10);
-	count += ft_print_char((n % 10) + '0');
-	return (count);
-}
+int	ft_printf(const char *format, ...);
+int	ft_print_char(char c);
+int	ft_print_str(char *str);
+int	ft_print_ptr(uintptr_t ptr);
+int	ft_print_nbr(int n);
+int	ft_print_unsigned(unsigned int n);
+int	ft_print_hex(unsigned int n, char format);
+
+#endif
